@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnav Goyal — Good code has rhythm</title>
+<meta name="description" content="Arnav Goyal is a computer science student exploring the space between music and code. A portfolio you can play.">
+<meta name="theme-color" content="#f5f3ed">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arnav Goyal — Good code has rhythm.">
+<meta property="og:description" content="A portfolio you can play. Write a beat, then explore my projects.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- AFTER YOU DEPLOY: add <meta property="og:image" content="https://YOUR-SITE/preview.png"> and og:url so shared links show a big preview -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff4d00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f3ed;--ink:#0b0b0d;--muted:#4a4b53;--line:rgba(11,11,13,.22);--accent:#ff4d00;--on-accent:#0b0b0d;--accent-hi:#ff9a6f;--deep:#0b0b0d;--on-deep:#f5f3ed;--on-deep-muted:#ddd9d2;--soft:#ffb595;--soft2:#ff8c5a;--link:#9c3000;--glow:255,77,0;--cell:#252527;--cell-bd:#666;--cell-q:#9a9a9a;--on-bg:#6f2c12;--max:1320px;--lvl:0}
+:root[data-theme=dark]{color-scheme:dark;--paper:#150a26;--ink:#f3eaff;--muted:#b8a6d9;--line:rgba(243,234,255,.22);--accent:#ffd60a;--on-accent:#1a0833;--accent-hi:#ffe45c;--deep:#2d1060;--on-deep:#f3eaff;--on-deep-muted:#cdbfe8;--soft:#ffe680;--soft2:#ffd60a;--link:#ffd60a;--glow:255,214,10;--cell:#3d1a78;--cell-bd:#7650b8;--cell-q:#a58be0;--on-bg:#7a6200}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Sora",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:50;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+a{color:inherit}button{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 5rem));margin-inline:auto}
+.mono{font-family:"IBM Plex Mono",monospace}
+.skip{position:absolute;top:-5rem;left:1rem;z-index:80;padding:1rem;background:var(--ink);color:var(--paper)}
+.skip:focus{top:1rem}
+.bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:60}
+.ring{position:fixed;top:0;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--accent);border-radius:50%;pointer-events:none;z-index:70;opacity:0;transition:width .2s,height .2s,margin .2s,background .2s,opacity .3s}
+.ring.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:color-mix(in srgb,var(--accent) 15%,transparent)}
+
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.wordmark{text-decoration:none;font-size:.94rem;font-weight:800;letter-spacing:-.03em}
+.wordmark span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:clamp(1rem,3vw,2.8rem)}
+.nav-links a{font-size:.77rem;text-decoration:none;font-weight:600}
+.nav-links a:hover{color:var(--link)}
+.nav-links .nav-contact{border-bottom:1px solid currentColor;padding-bottom:.2rem}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.8fr);min-height:600px}
+.hero-copy{padding:clamp(2.5rem,5vw,4.5rem) 2rem 3rem 0;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(3.6rem,8vw,6.8rem);line-height:.92;letter-spacing:-.05em;margin:0}
+.role{font-size:clamp(1.25rem,2.2vw,1.75rem);font-weight:600;line-height:1.35;letter-spacing:-.02em;max-width:30rem;margin:1.6rem 0 0}
+.tag{font:700 clamp(1rem,1.6vw,1.25rem)/1.2 "IBM Plex Mono",monospace;color:var(--link);margin:1.2rem 0 0}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em}
+.w i{display:inline-block;font-style:normal;transform:translateY(108%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.11s + .15s)}
+@keyframes up{to{transform:none}}
+.hero-intro{max-width:33rem;font-size:clamp(1rem,1.45vw,1.16rem);line-height:1.75;color:var(--muted);margin:1.2rem 0 0}
+.hero-intro strong{color:var(--ink)}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1.1rem;margin-top:2rem}
+.button{display:inline-flex;min-height:50px;padding:.8rem 1.25rem;align-items:center;justify-content:center;gap:.75rem;background:var(--ink);color:var(--paper);text-decoration:none;font-size:.78rem;font-weight:700;border:1px solid var(--ink);transition:background .2s,color .2s;cursor:pointer}
+.button:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ghost{background:transparent;color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:.72rem}
+.arrow{display:inline-block;font-size:1.2em;transition:transform .2s}
+a:hover .arrow{transform:translate(3px,-3px)}
+
+.record-stage{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;padding:4rem 0 4rem 2rem;border-left:1px solid var(--line);overflow:hidden;perspective:900px;cursor:pointer;background:radial-gradient(circle at 50% 50%,rgba(var(--glow),calc(var(--lvl)*.45)),transparent 62%)}
+.record-stage::before,.record-stage::after{position:absolute;font:500 .65rem "IBM Plex Mono",monospace;color:var(--muted);letter-spacing:.07em}
+.record-stage::before{content:"TAP THE RECORD FOR SOUND";top:2rem;left:2rem}
+.record-stage::after{content:"A PORTFOLIO YOU CAN PLAY";bottom:2rem;right:0}
+.disc{width:min(100%,470px);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(calc(1 + var(--lvl)*.05));transition:transform .15s ease-out}
+.record{position:relative;width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:0 22px 40px rgba(11,11,13,.25);animation:rotation 40s linear infinite;background:conic-gradient(transparent 0 20%,rgba(255,255,255,.1) 25%,transparent 30% 70%,rgba(255,255,255,.1) 75%,transparent 80%),repeating-radial-gradient(circle,#151517 0 2px,#202023 3px 4px,#101012 5px 8px)}
+.record.is-playing{animation-duration:3.6s}
+.record-label{width:42%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:1rem;background:var(--accent);color:var(--on-accent)}
+.record-label strong{font-size:clamp(1.6rem,3.8vw,3.3rem);line-height:.9;letter-spacing:-.04em}
+.record-label small{font-size:clamp(.5rem,.8vw,.65rem);line-height:1.4;margin-top:.8rem}
+.record-label::after{content:"";width:8px;height:8px;background:var(--paper);border-radius:50%;margin-top:.7rem}
+@keyframes rotation{to{transform:rotate(360deg)}}
+
+.ticker{background:var(--deep);color:var(--on-deep);overflow:hidden}
+.marq{display:flex;width:max-content;animation:mq 30s linear infinite}
+.marq span{padding:1.05rem 1.6rem;font-size:.75rem;letter-spacing:.06em;white-space:nowrap}
+.marq span:nth-child(even){color:var(--accent)}
+.ticker:hover .marq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.section{padding:clamp(5rem,9vw,8.5rem) 0}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3rem}
+.section-heading h2{font-size:clamp(2.6rem,5vw,4.8rem);line-height:.98;letter-spacing:-.04em;margin:0;max-width:12ch}
+.section-heading p{max-width:25rem;margin:0;color:var(--muted);line-height:1.7;font-size:.9rem}
+.project-list{border-top:1px solid var(--ink);isolation:isolate}
+.project{position:relative;display:grid;grid-template-columns:3.2rem minmax(0,.85fr) minmax(0,1fr) auto;gap:1.5rem;align-items:start;padding:2rem 0;border-bottom:1px solid var(--line);transition:color .3s,padding .3s}
+.project::before{content:"";position:absolute;inset:0 -1.2rem;background:var(--deep);transform:scaleY(0);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.project:hover::before{transform:scaleY(1)}
+.project:hover{color:var(--on-deep);padding-left:.6rem}
+.project-number{color:var(--link);font-size:.75rem;padding-top:.35rem}
+.project h3{margin:0;font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.1;letter-spacing:-.035em}
+.project p{margin:0;max-width:39rem;color:var(--muted);font-size:.9rem;line-height:1.75}
+.project .tags{display:block;color:var(--ink);font-size:.75rem;margin-top:.8rem}
+.project-link{white-space:nowrap;font-size:.75rem;font-weight:700;text-underline-offset:.3em;padding-top:.35rem}
+.project-note{font-size:.72rem;color:var(--muted);padding-top:.35rem;white-space:nowrap}
+.project:hover p,.project:hover .project-note{color:var(--on-deep-muted)}
+.project:hover .tags{color:var(--soft)}
+.project:hover .project-number{color:var(--soft2)}
+
+.studio{background:var(--deep);color:var(--on-deep)}
+.studio-head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:2.5rem}
+.studio h2{margin:0;font-size:clamp(2.8rem,5.2vw,5rem);line-height:1;letter-spacing:-.04em}
+.studio h2 span{color:var(--soft2)}
+.studio-head p{color:var(--on-deep-muted);font-size:.97rem;line-height:1.8;max-width:34rem;margin:0}
+.app{border:1px solid var(--cell-q);border-radius:12px;overflow:hidden;background:color-mix(in srgb,#000 38%,var(--deep));box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.titlebar{display:flex;align-items:center;gap:1rem;padding:.7rem 1rem;border-bottom:1px solid var(--cell-bd);font-size:.7rem;color:var(--on-deep-muted)}
+.titlebar strong{color:var(--soft)}
+.titlebar #pname{margin-left:auto}
+.dots{display:flex;gap:6px}
+.dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.dots i:nth-child(2){background:#febc2e}
+.dots i:nth-child(3){background:#28c840}
+.panel{padding:1rem}
+.bar2{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.8rem}
+.banks{display:flex;gap:3px}
+.f{display:flex;align-items:center;gap:.4rem;font-size:.62rem;color:var(--on-deep-muted)}
+.app select,.app input[type=number]{background:var(--cell);color:var(--on-deep);border:1px solid var(--cell-bd);padding:.4rem .5rem;font:500 .72rem "IBM Plex Mono",monospace;border-radius:4px;min-height:38px}
+.app input[type=number]{width:4.4rem}
+.bar2 button,.tabs button{min-height:38px;cursor:pointer;border:1px solid var(--cell-q);background:transparent;color:var(--on-deep);padding:.4rem .8rem;font:600 .68rem "IBM Plex Mono",monospace;border-radius:4px}
+.bar2 button:hover,.tabs button:hover{border-color:var(--accent)}
+.bar2 button[aria-pressed="true"],.tabs button[aria-pressed="true"]{border-color:var(--accent);color:var(--soft)}
+.bar2 .play{background:var(--accent);color:var(--on-accent);border-color:var(--accent);min-width:110px}
+.bar2 .play[aria-pressed="true"],.bar2 .play:hover{background:var(--accent-hi);color:var(--on-accent)}
+.bar2 button:disabled{cursor:wait;opacity:.7}
+.knobs{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;padding:.9rem 1rem;border-block:1px solid var(--cell-bd)}
+.k{display:flex;flex-direction:column;gap:.35rem;font-size:.62rem;color:var(--on-deep-muted)}
+.k input{accent-color:var(--accent);width:100%}
+#viz{width:100%;height:56px;display:block;margin:1rem 0}
+.scroll{overflow-x:auto;padding-bottom:.3rem}
+.grid{min-width:660px}
+.row{display:grid;grid-template-columns:4.6rem 1.7rem 1.7rem repeat(16,1fr);gap:3px;align-items:center;margin-bottom:3px}
+.tn{font-size:.62rem;color:var(--c);font-weight:700;letter-spacing:.04em}
+.ms{min-height:26px;padding:0;font:600 .58rem "IBM Plex Mono",monospace;border:1px solid var(--cell-bd);background:transparent;color:var(--on-deep-muted);cursor:pointer;border-radius:3px}
+.ms.act{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.row .cell{height:clamp(26px,2.9vw,38px);padding:0;cursor:pointer;border:1px solid var(--cell-bd);background:var(--cell);border-radius:3px;transition:background .06s,transform .06s}
+.row .cell.q{border-color:var(--cell-q)}
+.row .cell:hover{border-color:var(--c)}
+.row .cell.on{background:var(--c);border-color:var(--c)}
+.row .cell.now{border-color:#fff;transform:translateY(-2px)}
+.roll .tn{grid-column:1/4;color:var(--on-deep-muted)}
+.roll .cell{height:clamp(18px,2vw,24px)}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1.2rem 0 .6rem}
+.tabs .ms{width:1.9rem;min-height:38px}
+.deck-help{color:var(--on-deep-muted);font-size:.75rem;line-height:1.6;margin:1rem 0 0;min-height:1.2em}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,8vw,9rem)}
+.about-grid h2{font-size:clamp(2.8rem,5.5vw,5.2rem);line-height:.98;letter-spacing:-.04em;margin:0}
+.about-copy{padding-top:.5rem}
+.about-copy p{font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.85;margin:0 0 1.5rem;color:var(--muted)}
+.about-copy strong{color:var(--ink)}
+.practice{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;border-top:1px solid var(--line);padding-top:1.3rem;margin-top:2rem}
+.practice span{display:block;font-size:.75rem;color:var(--muted);margin-bottom:.4rem}
+.practice strong{font-size:.85rem}
+.contact{background:var(--accent);color:var(--on-accent)}
+.contact-inner{padding:clamp(4rem,8vw,7rem) 0;display:flex;justify-content:space-between;align-items:end;gap:2rem}
+.contact h2{margin:0;font-size:clamp(3rem,7vw,6rem);line-height:.95;letter-spacing:-.04em;max-width:10ch}
+.contact p{max-width:25rem;line-height:1.7;font-size:.9rem;margin:1.5rem 0 0}
+.contact .button{background:var(--deep);border-color:var(--deep);color:var(--on-deep)}
+.contact .button:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+footer{background:var(--deep);color:var(--on-deep)}
+.footer-inner{min-height:75px;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.68rem}
+.theme{font:500 .68rem "IBM Plex Mono",monospace;background:transparent;color:var(--ink);border:1px solid var(--line);padding:.45rem .65rem;min-height:34px;cursor:pointer}
+.theme:hover{border-color:var(--accent)}
+.sound{position:fixed;right:1.2rem;bottom:1.2rem;z-index:45;min-height:44px;padding:.6rem 1rem;cursor:pointer;font:700 .72rem "IBM Plex Mono",monospace;background:var(--deep);color:var(--on-deep);border:2px solid var(--accent)}
+.sound:hover{background:var(--accent);color:var(--on-accent)}
+.sound.nudge{animation:nudge .5s ease-in-out 3}
+@keyframes nudge{50%{transform:scale(1.08)}}
+.rtext{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rt1{font:800 44px "Sora",sans-serif;fill:var(--accent)}
+.rt2{font:600 15px "IBM Plex Mono",monospace;fill:#ece7f5}
+.mini{margin-top:1.6rem;background:var(--deep);color:var(--on-deep);border-radius:12px;padding:.8rem}
+.mini-top{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;font-size:.62rem;margin-bottom:.7rem;color:var(--on-deep-muted)}
+.mini-top a{margin-left:auto;color:var(--soft);font-weight:700}
+.mplay{min-height:34px;padding:.3rem .8rem;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);font:700 .68rem "IBM Plex Mono",monospace;cursor:pointer;border-radius:4px}
+.mplay:hover{background:var(--accent-hi)}
+.mini .grid{min-width:520px}
+.mini .row,.sim .row{grid-template-columns:3.6rem repeat(16,1fr)}
+.mini .row .cell{height:clamp(22px,2.1vw,28px)}
+.sim .row .cell{height:clamp(34px,4vw,52px)}
+.modes{display:flex;margin-left:.5rem;border:1px solid var(--cell-q);border-radius:6px;overflow:hidden}
+.modes button{min-height:28px;padding:.2rem .7rem;background:transparent;color:var(--on-deep-muted);border:0;font:600 .62rem "IBM Plex Mono",monospace;cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.app[data-mode=simple] .adv{display:none!important}
+.app[data-mode=advanced] .sim{display:none}
+@media(max-width:850px){
+.wrap{width:min(var(--max),calc(100% - 2.5rem))}
+.project{grid-template-columns:2.3rem 1fr 1.2fr;gap:1rem}
+.project-link,.project-note{grid-column:2/-1;padding-top:0}
+.studio-head{grid-template-columns:1fr;gap:1.5rem}
+}
+@media(max-width:650px){
+.topbar-inner{flex-wrap:wrap;min-height:0;padding:.7rem 0;gap:.4rem .8rem}
+body::after{display:none}
+.nav-links{gap:.9rem;flex-wrap:wrap;width:100%;justify-content:space-between}
+.nav-links a{font-size:.66rem}
+.theme{padding:.3rem .5rem;font-size:.6rem;min-height:30px}
+.hero{grid-template-columns:1fr;min-height:0}
+.hero-copy{padding:1.5rem 0 2.5rem}
+.hero h1,.role,.tag{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero-actions .button{flex:1}
+.rtext{display:block}
+.record{animation-duration:22s}
+.record.is-playing{animation-duration:9s}
+.mini{padding:.6rem}
+.mini .grid,.sim{min-width:0}
+.mini .row,.sim .row{grid-template-columns:2.4rem repeat(16,1fr);gap:2px}
+.mini .tn,.sim .tn{font-size:.5rem}
+.mini .row .cell{height:38px}
+.sim .row .cell{height:44px}
+.record-stage{order:-1;border-left:0;border-bottom:1px solid var(--line);padding:3rem 0}
+.record-stage::before{left:0;top:1rem}
+.record-stage::after{bottom:1rem}
+.section-heading{display:block}
+.section-heading p{margin-top:1.2rem}
+.project{grid-template-columns:2rem 1fr}
+.project .project-body{grid-column:2}
+.about-grid{grid-template-columns:1fr}
+.knobs{grid-template-columns:repeat(2,1fr)}
+.contact-inner{display:block}
+.contact .button{margin-top:1.8rem}
+.footer-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding:1.2rem 0}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+.w i{transform:none}
+}
+</style>
+<script>var d=document.documentElement;d.className="js";try{var t=localStorage.getItem("theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";d.dataset.theme=t||"light"}catch(e){d.dataset.theme="light"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar" aria-hidden="true"></div>
+<div class="ring" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="wordmark" href="#top" aria-label="Arnav Goyal, home">ARNAV GOYAL<span> /</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#projects">Work</a>
+      <a href="#music">Beat lab</a>
+      <a href="#about">About</a>
+      <a class="nav-contact" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
+      <button type="button" class="theme" id="theme" aria-pressed="false">☾ DARK</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero" id="top" aria-labelledby="hero-heading">
+    <div class="hero-copy">
+      <h1 id="hero-heading"><span class="w"><i style="--i:0">Arnav</i></span> <span class="w"><i style="--i:1">Goyal</i></span></h1>
+      <p class="role">Computer science student building apps, tools and experiments that move to a beat.</p>
+      <p class="tag">Good code has rhythm.</p>
+      <div class="hero-actions">
+        <a class="button" href="#projects">See my work <span aria-hidden="true">↓</span></a>
+        <a class="button ghost" href="https://github.com/arnav912008" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="mini" aria-label="Quick beat maker">
+        <div class="mini-top mono">
+          <button type="button" class="mplay" id="mplay" aria-pressed="false">▶ PLAY</button>
+          <span>THIS PAGE IS AN INSTRUMENT. CLICK THE SQUARES.</span>
+          <a href="#music">OPEN THE FULL STUDIO ↓</a>
+        </div>
+        <div class="scroll"><div class="grid" id="mini"></div></div>
+      </div>
+    </div>
+    <div class="record-stage" aria-hidden="true">
+      <div class="disc">
+        <div class="record" id="record">
+          <svg class="rtext" viewBox="0 0 400 400" aria-hidden="true">
+            <defs><path id="rp1" d="M50,200 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/><path id="rp2" d="M92,200 a108,108 0 1,1 216,0 a108,108 0 1,1 -216,0"/></defs>
+            <text class="rt1" data-len="935"><textPath href="#rp1">ARNAV GOYAL ✦ ARNAV GOYAL ✦</textPath></text>
+            <text class="rt2" data-len="672"><textPath href="#rp2">COMPUTER SCIENCE STUDENT ✦ I BUILD APPS &amp; TOOLS ✦ GOOD CODE HAS RHYTHM ✦</textPath></text>
+          </svg>
+          <div class="record-label"><strong>AG<br>33⅓</strong><small class="mono">MUSIC IN MIND<br>CODE IN MOTION</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="marq mono"><span>THINK IN PATTERNS</span><span>✦</span><span>MAKE SOME NOISE</span><span>✦</span><span>BUILD WITH INTENTION</span><span>✦</span></div></div>
+
+  <section class="wrap section" id="projects">
+    <div class="section-heading">
+      <h2>Things I've been making.</h2>
+      <p>A few projects from my desk: experiments in learning, useful tools, and bringing people together.</p>
+    </div>
+    <div class="project-list">
+      <!-- TIP: add a screenshot or short GIF for each project, and turn LOCAL PROJECT into a live demo link once deployed -->
+      <article class="project">
+        <span class="project-number mono">01</span>
+        <h3>Semester Quest</h3>
+        <div class="project-body">
+          <p>A student companion that turns classes, assignments, and exams into an RPG-style adventure, complete with XP, streaks, and boss fights.</p>
+          <span class="tags mono">PYTHON / TERMINAL / LOCAL JSON</span>
+        </div>
+        <a class="project-link" href="https://github.com/arnav912008/Semester-Quest" target="_blank" rel="noopener noreferrer">View on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="project">
+        <span class="project-number mono">02</span>
+        <h3>Focus Search</h3>
+        <div class="project-body">
+          <p>A calmer way to study with YouTube: search for relevant videos without the surrounding distractions, and follow playlists lesson by lesson.</p>
+          <span class="tags mono">PYTHON / FLASK / JAVASCRIPT</span>
+        </div>
+        <span class="project-note mono">LOCAL PROJECT</span>
+      </article>
+      <article class="project">
+        <span class="project-number mono">03</span>
+        <h3>HR Policy Assistant</h3>
+        <div class="project-body">
+          <p>A locally run assistant for questions about HR policies, with a dashboard for leave requests and employee information.</p>
+          <span class="tags mono">PYTHON / STREAMLIT / OLLAMA</span>
+        </div>
+        <a class="project-link" href="https://github.com/arnav912008/HR-DOC" target="_blank" rel="noopener noreferrer">View on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="project">
+        <span class="project-number mono">04</span>
+        <h3>SyncSpace</h3>
+        <div class="project-body">
+          <p>A collaborative scheduling concept for students, built around group availability and finding time together.</p>
+          <span class="tags mono">FASTAPI / REACT / POSTGRESQL</span>
+        </div>
+        <span class="project-note mono">LOCAL PROJECT</span>
+      </article>
+      <article class="project">
+        <span class="project-number mono">05</span>
+        <h3>Dynamic Island</h3>
+        <div class="project-body">
+          <p>A Windows desktop experiment bringing music controls, timers, and live activities into an interactive island.</p>
+          <span class="tags mono">C# / WINDOWS / DESKTOP UI</span>
+        </div>
+        <span class="project-note mono">LOCAL PROJECT</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="studio section" id="music">
+    <div class="wrap">
+      <div class="studio-head">
+        <h2>A little code.<br><span>A little rhythm.</span></h2>
+        <p>A working music app, built from scratch with the Web Audio API. Start in Simple mode with four instruments, or switch to Advanced for nine instruments, scales, effects and four pattern slots. Pick a style, rewrite it, then share your beat with a friend. Keys A S D F G H J K L play live.</p>
+      </div>
+      <div class="app" data-mode="simple" role="group" aria-label="Beat Lab music app">
+        <div class="titlebar mono"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><strong>BEATLAB</strong><span class="modes" role="group" aria-label="Mode"><button type="button" id="m-simple" aria-pressed="true">SIMPLE</button><button type="button" id="m-adv" aria-pressed="false">ADVANCED</button></span><span id="pname">house.beat</span></div>
+        <div class="panel">
+          <div class="bar2">
+            <button type="button" class="play mono" id="play" aria-pressed="false">▶ PLAY</button>
+            <label class="f mono">BPM <input type="number" id="bpm" min="60" max="180" value="124"></label>
+            <button type="button" class="adv" id="tap">TAP</button>
+            <label class="f mono">STYLE <select id="genre"></select></label>
+            <label class="f mono adv">KIT <select id="kit"></select></label>
+            <label class="f mono adv">KEY <select id="key"></select></label>
+            <label class="f mono adv">SCALE <select id="scale"></select></label>
+          </div>
+          <div class="bar2">
+            <span class="f mono adv">PATTERN</span><div class="banks adv" id="banks"></div>
+            <button type="button" class="adv" id="chain" aria-pressed="false">CHAIN A→D</button>
+            <button type="button" id="rnd">RANDOM</button>
+            <button type="button" id="clr">CLEAR</button>
+            <button type="button" id="share">SHARE BEAT</button>
+          </div>
+        </div>
+        <div class="knobs mono adv">
+          <label class="k">SWING<input type="range" id="swing" min="0" max="100" value="0"></label>
+          <label class="k">VOLUME<input type="range" id="vol" min="0" max="100" value="80"></label>
+          <label class="k">FILTER<input type="range" id="filter" min="0" max="100" value="100"></label>
+          <label class="k">DELAY<input type="range" id="delay" min="0" max="100" value="20"></label>
+          <label class="k">REVERB<input type="range" id="reverb" min="0" max="100" value="20"></label>
+        </div>
+        <div class="panel">
+          <canvas id="viz" aria-hidden="true"></canvas>
+          <div class="scroll"><div class="grid sim" id="simple"></div><div class="grid adv">
+            <div id="drums"></div>
+            <div class="tabs mono" id="tabs"></div>
+            <div id="roll"></div>
+          </div></div>
+          <p class="deck-help mono" id="audio-status" role="status">Sound is off. Press play to start the beat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section about-grid" id="about">
+    <h2>Curiosity is my favorite instrument.</h2>
+    <div class="about-copy">
+      <!-- TIP: replace these two paragraphs with specifics: what you play or produce, a favorite album, the story behind your best project -->
+      <p>I'm <strong>Arnav</strong>, a computer science student exploring how technology can make everyday experiences a little more human, useful, and fun.</p>
+      <p>When I'm not figuring out a project, there's a good chance music is playing. That same curiosity keeps me experimenting, learning, and coming back for another take.</p>
+      <div class="practice">
+        <div><span class="mono">MY WORLD</span><strong>Computer science + music</strong></div>
+        <div><span class="mono">ALWAYS EXPLORING</span><strong>Ideas worth building</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner">
+      <div>
+        <h2>Let's make something click.</h2>
+        <p>Have an idea, a project, or a favorite track to share? Find me on GitHub.</p>
+        <!-- ADD: <a class="button" href="mailto:YOUR@EMAIL">Email me</a> and a LinkedIn link next to the GitHub button -->
+      </div>
+      <a class="button" href="https://github.com/arnav912008" target="_blank" rel="noopener noreferrer">Find me on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-inner mono">
+    <span>© <span id="year"></span> ARNAV GOYAL</span>
+    <span>MADE WITH CURIOSITY / BEST WITH SOUND</span>
+  </div>
+</footer>
+<button type="button" class="sound" id="sound" aria-pressed="false">♪ START SOUND</button>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const stage=$(".record-stage"),record=$("#record"),cv=$("#viz"),cx=cv.getContext("2d"),status=$("#audio-status");
+const btns=[$("#play"),$("#sound"),$("#mplay")];
+
+/* scroll progress, marquee, cursor ring, record tilt */
+const bar=$(".bar");
+addEventListener("scroll",()=>{bar.style.transform="scaleX("+scrollY/Math.max(1,root.scrollHeight-innerHeight)+")"},{passive:true});
+const mq=$(".marq");mq.innerHTML+=mq.innerHTML;
+if(matchMedia("(pointer:fine)").matches){
+  const ring=$(".ring");let x=0,y=0,tx=0,ty=0;
+  addEventListener("mousemove",e=>{tx=e.clientX;ty=e.clientY;ring.style.opacity=1;ring.classList.toggle("big",!!e.target.closest("a,button,.record-stage,.cell"))});
+  (function f(){x+=(tx-x)*.18;y+=(ty-y)*.18;ring.style.transform="translate3d("+x+"px,"+y+"px,0)";requestAnimationFrame(f)})();
+}
+stage.addEventListener("mousemove",e=>{const r=stage.getBoundingClientRect();stage.style.setProperty("--rx",(-((e.clientY-r.top)/r.height-.5)*14)+"deg");stage.style.setProperty("--ry",(((e.clientX-r.left)/r.width-.5)*14)+"deg")});
+stage.addEventListener("mouseleave",()=>{stage.style.setProperty("--rx","0deg");stage.style.setProperty("--ry","0deg")});
+stage.addEventListener("click",()=>toggle());
+
+/* ---------- Beat Lab ---------- */
+const DR=[["kick","KICK","#ff5a1f"],["snare","SNARE","#ffd60a"],["clap","CLAP","#ff4fa3"],["hat","HAT","#35e0c2"],["ohat","OPEN HAT","#4db8ff"],["perc","PERC","#b78bff"]];
+const ML=[["bass","BASS","#7dff6b"],["lead","LEAD","#ff9f1c"],["pad","PAD","#8fa8ff"]];
+const T=[...DR,...ML],DRUMS=new Set(DR.map(d=>d[0])),NAMES=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+const SC={"Minor":[0,2,3,5,7,8,10],"Major":[0,2,4,5,7,9,11],"Dorian":[0,2,3,5,7,9,10],"Minor pent.":[0,3,5,7,10]};
+const KITS={
+"808":{k:[160,38,.5,.9],s:[1500,.16,180],h:[7000,.04],b:"sine",l:"triangle",p:"sawtooth"},
+"Techno":{k:[200,48,.22,.85],s:[1200,.13,220],h:[8000,.03],b:"sawtooth",l:"square",p:"sawtooth"},
+"Lo-fi":{k:[120,50,.26,.7],s:[900,.2,170],h:[5000,.05],b:"triangle",l:"triangle",p:"sine"}};
+const GEN={
+"House":{bpm:124,kit:"Techno",key:9,sc:"Minor",kick:"x...x...x...x...",snare:"....x.......x...",clap:"....x.......x...",hat:"x.x.x.x.x.x.x.x.",ohat:"..x...x...x...x.",perc:".......x.......x",bass:".0..0..0.0..0.3.",lead:"....4.....5.2...",pad:"0.......3......."},
+"Hip-Hop":{bpm:88,kit:"808",key:0,sc:"Minor",kick:"x.....x...x.....",snare:"....x.......x...",hat:"x.x.x.x.x.x.x.xx",ohat:"..............x.",bass:"0.....0...3.....",lead:"..4.......2...5.",pad:"0..............."},
+"Techno":{bpm:132,kit:"Techno",key:4,sc:"Minor",kick:"x...x...x...x...",clap:"....x.......x...",hat:"..x...x...x...x.",ohat:".x...x...x...x..",perc:"x..x..x..x..x..x",bass:".0.0.0.0.0.0.0.0",lead:"0.....3.....2..."},
+"Trap":{bpm:140,kit:"808",key:5,sc:"Minor",kick:"x.....x.....x...",snare:"........x.......",clap:"........x.......",hat:"x.x.x.xxx.x.x.xx",ohat:"......x.......x.",bass:"0.....0.....3...",lead:"....4.2.....5...",pad:"0..............."},
+"Lo-fi":{bpm:78,kit:"Lo-fi",key:2,sc:"Dorian",kick:"x.....x...x.....",snare:"....x.......x...",hat:"x.x.x.x.x.x.x.x.",bass:"0.....3.....2...",lead:"....4.....2...5.",pad:"0.......3......."},
+"Drum & Bass":{bpm:170,kit:"Techno",key:7,sc:"Minor",kick:"x.........x.....",snare:"....x.......x...",hat:"x.x.x.x.x.x.x.x.",ohat:"..............x.",bass:"0..0..3..0..5...",lead:"..4.........2..."}};
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const kitSel=$("#kit"),keySel=$("#key"),scaleSel=$("#scale"),genSel=$("#genre"),pname=$("#pname"),bpmIn=$("#bpm"),swingIn=$("#swing"),volIn=$("#vol"),filtIn=$("#filter"),delIn=$("#delay"),revIn=$("#reverb");
+NAMES.forEach((n,i)=>keySel.append(new Option(n,i)));
+[[scaleSel,SC],[kitSel,KITS],[genSel,GEN]].forEach(([sel,o])=>Object.keys(o).forEach(k=>sel.append(new Option(k,k))));
+const mk=()=>{const o={};T.forEach(([id])=>{o[id]=Array(16).fill(DRUMS.has(id)?0:-1)});return o};
+const banks=[mk(),mk(),mk(),mk()],mute=new Set(),solo=new Set(),msList=[],cellsD={},cellsR=[],rollLab=[],cellsM={},cellsS={};
+let bank=0,P=banks[0],cur="bass",bpm=124,chain=false,liveN=0;
+const audible=id=>solo.size?solo.has(id):!mute.has(id);
+const iv=d=>{const sc=SC[scaleSel.value];return sc[d%sc.length]+12*Math.floor(d/sc.length)};
+const freq=(id,d)=>440*Math.pow(2,({bass:36,lead:60,pad:48}[id]+ +keySel.value+iv(d)-69)/12);
+
+/* UI */
+function syncMS(){msList.forEach(([m,b,get])=>{const id=get();m.classList.toggle("act",mute.has(id));b.classList.toggle("act",solo.has(id))})}
+function mkMS(lb,get){
+  const m=el("button","ms","M"),b=el("button","ms","S");m.type=b.type="button";
+  m.setAttribute("aria-label","Mute "+lb);b.setAttribute("aria-label","Solo "+lb);
+  m.onclick=()=>{const id=get();mute.has(id)?mute.delete(id):mute.add(id);syncMS()};
+  b.onclick=()=>{const id=get();solo.has(id)?solo.delete(id):solo.add(id);syncMS()};
+  msList.push([m,b,get]);return[m,b];
+}
+DR.forEach(([id,lb,c])=>{
+  const r=el("div","row");r.style.setProperty("--c",c);
+  r.append(el("span","tn mono",lb),...mkMS(lb,()=>id));cellsD[id]=[];
+  for(let i=0;i<16;i++){
+    const b=el("button","cell"+(i%4?"":" q"));b.type="button";b.setAttribute("aria-label",lb+" step "+(i+1));
+    b.onclick=()=>{P[id][i]=P[id][i]?0:1;paint();if(P[id][i])live(id,0)};
+    r.append(b);cellsD[id].push(b);
+  }
+  $("#drums").append(r);
+});
+function simpleRows(host,store){
+  [["kick","KICK"],["snare","SNARE"],["hat","HAT"],["bass","BASS"]].forEach(([id,lb])=>{
+    const r=el("div","row"),dr=DRUMS.has(id);r.style.setProperty("--c",T.find(t=>t[0]===id)[2]);r.append(el("span","tn mono",lb));store[id]=[];
+    for(let i=0;i<16;i++){
+      const b=el("button","cell"+(i%4?"":" q"));b.type="button";b.setAttribute("aria-label",lb+" step "+(i+1));
+      b.onclick=()=>{const on=dr?P[id][i]:P[id][i]>=0;P[id][i]=on?(dr?0:-1):(dr?1:0);paint();if(!on)live(id,0)};
+      r.append(b);store[id].push(b);
+    }
+    host.append(r);
+  });
+}
+simpleRows($("#mini"),cellsM);simpleRows($("#simple"),cellsS);
+const tabs=$("#tabs"),roll=$("#roll"),tabBtns={};
+tabs.append(el("span","f","MELODY"));
+ML.forEach(([id,lb,c])=>{
+  const b=el("button","",lb);b.type="button";b.onclick=()=>{cur=id;roll.style.setProperty("--c",c);Object.values(tabBtns).forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");syncMS();paint()};
+  tabBtns[id]=b;tabs.append(b);
+});
+tabs.append(...mkMS("selected melody track",()=>cur));
+for(let d=7;d>=0;d--){
+  const r=el("div","row roll"),lab=el("span","tn mono","");r.append(lab);rollLab[d]=lab;cellsR[d]=[];
+  for(let i=0;i<16;i++){
+    const b=el("button","cell"+(i%4?"":" q"));b.type="button";b.setAttribute("aria-label","step "+(i+1)+" note row "+(d+1));
+    b.onclick=()=>{P[cur][i]=P[cur][i]===d?-1:d;paint();if(P[cur][i]>=0)live(cur,d)};
+    r.append(b);cellsR[d].push(b);
+  }
+  roll.append(r);
+}
+const bankBtns=["A","B","C","D"].map((l,i)=>{const b=el("button","",l);b.type="button";b.setAttribute("aria-label","Pattern "+l);b.onclick=()=>setBank(i);$("#banks").append(b);return b});
+function paint(a=-1){
+  [cellsM,cellsS].forEach(st=>Object.keys(st).forEach(id=>st[id].forEach((b,i)=>{const on=DRUMS.has(id)?!!P[id][i]:P[id][i]>=0;b.classList.toggle("on",on);b.classList.toggle("now",i===a);b.setAttribute("aria-pressed",String(on))})));
+  DR.forEach(([id])=>cellsD[id].forEach((b,i)=>{const on=!!P[id][i];b.classList.toggle("on",on);b.classList.toggle("now",i===a);b.setAttribute("aria-pressed",String(on))}));
+  cellsR.forEach((row,d)=>row.forEach((b,i)=>{const on=P[cur][i]===d;b.classList.toggle("on",on);b.classList.toggle("now",i===a);b.setAttribute("aria-pressed",String(on))}));
+}
+function labels(){rollLab.forEach((l,d)=>{l.textContent=NAMES[(+keySel.value+iv(d))%12]})}
+function setBank(i){bank=i;P=banks[i];bankBtns.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));paint()}
+function setBpm(v){bpm=Math.max(60,Math.min(180,Math.round(v)||120));bpmIn.value=bpm;fx()}
+function put(id,str){str=(str||"").padEnd(16,".").slice(0,16);for(let i=0;i<16;i++){const c=str[i];P[id][i]=DRUMS.has(id)?(c==="x"?1:0):(/[0-7]/.test(c)?+c:-1)}}
+function load(n){const g=GEN[n];setBpm(g.bpm);kitSel.value=g.kit;keySel.value=g.key;scaleSel.value=g.sc;T.forEach(([id])=>put(id,g[id]));pname.textContent=n.toLowerCase().replace(/\W/g,"")+".beat";labels();paint()}
+function enc(){const o={b:bpm,k:+keySel.value,s:scaleSel.value,t:kitSel.value,p:T.map(([id])=>P[id].map(v=>DRUMS.has(id)?(v?"x":"."):(v<0?".":v)).join(""))};return btoa(JSON.stringify(o)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function dec(c){try{const o=JSON.parse(atob(c.replace(/-/g,"+").replace(/_/g,"/")));if(!KITS[o.t]||!SC[o.s]||!Array.isArray(o.p))return 0;kitSel.value=o.t;scaleSel.value=o.s;keySel.value=(+o.k||0)%12;setBpm(o.b);T.forEach(([id],i)=>put(id,String(o.p[i])));pname.textContent="shared.beat";labels();paint();return 1}catch(e){return 0}}
+genSel.onchange=()=>{load(genSel.value);status.textContent=genSel.value+" loaded into pattern "+"ABCD"[bank]+"."};
+[keySel,scaleSel].forEach(x=>x.onchange=labels);
+bpmIn.onchange=()=>setBpm(+bpmIn.value);
+[volIn,filtIn,delIn,revIn].forEach(x=>x.addEventListener("input",()=>fx()));
+let taps=[];
+$("#tap").onclick=()=>{const n=performance.now();taps=taps.filter(x=>n-x<2500);taps.push(n);if(taps.length>1)setBpm(60000/((n-taps[0])/(taps.length-1)))};
+$("#chain").onclick=e=>{chain=!chain;e.currentTarget.setAttribute("aria-pressed",String(chain))};
+$("#clr").onclick=()=>{T.forEach(([id])=>P[id].fill(DRUMS.has(id)?0:-1));paint()};
+$("#rnd").onclick=()=>{
+  T.forEach(([id])=>{for(let i=0;i<16;i++){
+    const p={kick:i%8===0?.9:.1,snare:i%8===4?.9:.06,clap:i%8===4?.6:.05,hat:i%2?.3:.7,ohat:i%4===2?.5:.05,perc:.14,bass:i%2?.15:.4,lead:.2,pad:i%8===0?.35:0}[id];
+    P[id][i]=Math.random()<p?(DRUMS.has(id)?1:Math.floor(Math.random()*(id==="bass"?4:8))):(DRUMS.has(id)?0:-1);
+  }});paint();status.textContent="Rolled a random pattern. Press play, then tweak it.";
+};
+$("#share").onclick=async()=>{
+  const u=location.href.split(/[?#]/)[0]+"?beat="+enc();
+  try{await navigator.clipboard.writeText(u);status.textContent="Beat link copied. Send it to a friend and they will hear your beat."}
+  catch(e){status.textContent="Copy this link: "+u}
+};
+
+/* audio engine */
+let audio,output,analyser,data,nb,bus,filt,dIn,dly,dW,rIn,rW,playing=false,starting=false,startGeneration=0,currentStep=0,nextTime=0,scheduler,muted=false,resumeLater=false,accent="#ff4d00";
+const visualTimers=new Set(),master=()=>volIn.value/100*.3;
+function setupAudio(){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)throw new Error("Audio is not supported in this browser.");
+  if(audio&&audio.state!=="closed")return;
+  audio=new AC();bus=audio.createGain();filt=audio.createBiquadFilter();filt.type="lowpass";
+  const comp=audio.createDynamicsCompressor();output=audio.createGain();output.gain.value=master();
+  analyser=audio.createAnalyser();analyser.fftSize=128;data=new Uint8Array(analyser.frequencyBinCount);
+  bus.connect(filt);filt.connect(comp);comp.connect(output);output.connect(analyser);analyser.connect(audio.destination);
+  dIn=audio.createGain();dly=audio.createDelay(1);const fb=audio.createGain();dW=audio.createGain();fb.gain.value=.4;
+  dIn.connect(dly);dly.connect(fb);fb.connect(dly);dly.connect(dW);dW.connect(filt);
+  rIn=audio.createGain();const cvr=audio.createConvolver(),n=Math.floor(audio.sampleRate*1.8),ib=audio.createBuffer(2,n,audio.sampleRate);
+  for(let c=0;c<2;c++){const ch=ib.getChannelData(c);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}
+  cvr.buffer=ib;rW=audio.createGain();rIn.connect(cvr);cvr.connect(rW);rW.connect(filt);
+  nb=audio.createBuffer(1,audio.sampleRate,audio.sampleRate);const sm=nb.getChannelData(0);for(let i=0;i<sm.length;i++)sm[i]=Math.random()*2-1;
+  fx();
+}
+function fx(){
+  if(!audio||!filt)return;const n=audio.currentTime;
+  filt.frequency.setTargetAtTime(200*Math.pow(90,filtIn.value/100),n,.02);
+  dW.gain.setTargetAtTime(delIn.value/100*.7,n,.02);rW.gain.setTargetAtTime(revIn.value/100*.9,n,.02);
+  dly.delayTime.value=60/bpm*.75;
+  if(playing)output.gain.setTargetAtTime(master(),n,.02);
+}
+function ensure(){setupAudio();audio.resume();if(!playing){output.gain.cancelScheduledValues(audio.currentTime);output.gain.setValueAtTime(master(),audio.currentTime)}}
+function route(n,s){n.connect(bus);if(s)for(const [k,dst] of [["d",dIn],["r",rIn]])if(s[k]){const x=audio.createGain();x.gain.value=s[k];n.connect(x);x.connect(dst)}}
+function tone(t,f0,f1,d,v,type,s){const o=audio.createOscillator(),g=audio.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+Math.min(.12,d));g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);route(g,s);o.start(t);o.stop(t+d+.02)}
+function noise(t,f,d,v,type,s){const o=audio.createBufferSource(),h=audio.createBiquadFilter(),g=audio.createGain();o.buffer=nb;h.type=type;h.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(h);h.connect(g);route(g,s);o.start(t);o.stop(t+d)}
+function note(t,f,d,v,type,cut,s,a){const o=audio.createOscillator(),l=audio.createBiquadFilter(),g=audio.createGain();o.type=type;o.frequency.value=f;l.type="lowpass";l.frequency.setValueAtTime(cut*3,t);l.frequency.exponentialRampToValueAtTime(cut,t+d*.8);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(v,t+(a||.01));g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(l);l.connect(g);route(g,s);o.start(t);o.stop(t+d+.02)}
+function trig(id,t,d){
+  const K=KITS[kitSel.value],sd=60/bpm/4;
+  switch(id){
+    case"kick":tone(t,K.k[0],K.k[1],K.k[2],K.k[3]);break;
+    case"snare":noise(t,K.s[0],K.s[1],.5,"highpass",{r:.15});tone(t,K.s[2],K.s[2]*.6,.1,.25,"triangle");break;
+    case"clap":for(let i=0;i<3;i++)noise(t+i*.012,1200,.1,.3,"bandpass",{r:.3});break;
+    case"hat":noise(t,K.h[0],K.h[1],.18,"highpass");break;
+    case"ohat":noise(t,K.h[0],.28,.15,"highpass");break;
+    case"perc":tone(t,420,300,.14,.45,"sine",{r:.2});break;
+    case"bass":note(t,freq(id,d),sd*1.8,.55,K.b,400);break;
+    case"lead":note(t,freq(id,d),sd*1.6,.22,K.l,2500,{d:.5,r:.25});break;
+    case"pad":[0,2,4].forEach(o=>note(t,freq(id,d+o),sd*7,.07,K.p,1100,{r:.6},.15));
+  }
+}
+function live(id,d){try{ensure();trig(id,audio.currentTime,d);bump=1;kickoff()}catch(e){}}
+function scheduleStep(step,time){
+  const t=time+((step&1)?swingIn.value/100*60/bpm/4*.6:0);
+  T.forEach(([id])=>{const v=P[id][step];if((DRUMS.has(id)?v:v>=0)&&audible(id))trig(id,t,v)});
+  const tm=setTimeout(()=>{visualTimers.delete(tm);if(playing)paint(step)},Math.max(0,(time-audio.currentTime)*1000));visualTimers.add(tm);
+}
+function schedule(){while(nextTime<audio.currentTime+.1){scheduleStep(currentStep,nextTime);nextTime+=60/bpm/4;if(currentStep===15&&chain)setBank((bank+1)%4);currentStep=(currentStep+1)%16}}
+
+/* visuals */
+let lvl=0,bump=0,raf=0;
+function fit(){const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d}
+function draw(){
+  const w=cv.width,h=cv.height,n=48,bw=w/n;cx.clearRect(0,0,w,h);cx.fillStyle=accent;
+  for(let i=0;i<n;i++){const v=playing&&analyser?data[i]/255:0;const bh=Math.max(3,v*h);cx.fillRect(i*bw+2,h-bh,bw-4,bh)}
+}
+function loop(){
+  let t=0;
+  if(playing&&analyser){analyser.getByteFrequencyData(data);t=(data[0]+data[1]+data[2]+data[3])/1020}
+  bump*=.9;lvl+=(Math.max(t,bump)-lvl)*.35;
+  root.style.setProperty("--lvl",lvl.toFixed(3));draw();
+  raf=(playing||lvl>.01||bump>.01)?requestAnimationFrame(loop):0;
+}
+function kickoff(){if(!raf)raf=requestAnimationFrame(loop)}
+fit();addEventListener("resize",()=>{fit();draw()});
+
+/* transport */
+function ui(on){
+  [btns[0],btns[2]].forEach(b=>{b.textContent=on?"■ STOP":"▶ PLAY"});btns[1].textContent=on?"♪ SOUND ON":(muted?"♪ SOUND OFF":"♪ START SOUND");
+  btns.forEach(b=>b.setAttribute("aria-pressed",String(on)));
+  record.classList.toggle("is-playing",on);
+  status.textContent=on?"Playing. Click squares to rewrite the beat, switch patterns, or play live with A to L.":"Sound is off. Press play to start the beat.";
+}
+function stop(){
+  startGeneration++;playing=false;clearInterval(scheduler);visualTimers.forEach(clearTimeout);visualTimers.clear();
+  if(output&&audio&&audio.state!=="closed")output.gain.setTargetAtTime(0,audio.currentTime,.04);
+  ui(false);paint();kickoff();
+}
+async function start(silent){
+  if(starting)return;starting=true;const g=startGeneration;btns.forEach(b=>{b.disabled=true});
+  try{
+    setupAudio();await audio.resume();if(g!==startGeneration)return;
+    if(audio.state!=="running")throw new Error("Audio could not start.");
+    output.gain.cancelScheduledValues(audio.currentTime);output.gain.setValueAtTime(master(),audio.currentTime);
+    currentStep=0;nextTime=audio.currentTime+.04;playing=true;ui(true);schedule();scheduler=setInterval(schedule,25);kickoff();
+  }catch(e){stop();if(!silent)status.textContent="Could not start audio. Check your browser's sound settings and try again.";console.error("Beat lab audio failed:",e)}
+  finally{starting=false;btns.forEach(b=>{b.disabled=false})}
+}
+function toggle(){if(playing){muted=true;stop()}else{muted=false;start()}}
+btns.forEach(b=>b.addEventListener("click",toggle));
+/* music starts with the first interaction; browsers only allow sound after a click, tap or key press, not a mouse-wheel scroll */
+let nudged=false;
+function auto(act){
+  if(muted||playing||starting)return;
+  if(act)start(true);
+  else if(audio&&audio.state==="running")start(true);
+  else if(!nudged){nudged=true;btns[1].classList.add("nudge")}
+}
+["pointerdown","keydown","touchend"].forEach(t=>addEventListener(t,()=>auto(true),{passive:true}));
+["wheel","touchmove","scroll"].forEach(t=>addEventListener(t,()=>auto(false),{passive:true}));
+
+/* live keys, only while the beat lab is on screen */
+let inStudio=false;new IntersectionObserver(e=>{inStudio=e[0].isIntersecting}).observe($("#music"));
+const keymap={a:"kick",s:"snare",d:"clap",f:"hat",g:"ohat",h:"perc",j:"bass",k:"lead",l:"pad"};
+addEventListener("keydown",e=>{
+  const id=keymap[e.key.toLowerCase()];
+  if(!id||!inStudio||e.repeat||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  live(id,id==="lead"?[0,2,4,7,5,3][liveN++%6]:0);
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){resumeLater=playing;if(playing)stop()}else if(resumeLater&&!muted){resumeLater=false;start(true)}});
+addEventListener("pagehide",stop);
+$("#year").textContent=String(new Date().getFullYear());
+
+/* theme */
+const themeBtn=$("#theme"),meta=document.querySelector('meta[name="theme-color"]');
+function setTheme(d){root.dataset.theme=d?"dark":"light";themeBtn.textContent=d?"☀ LIGHT":"☾ DARK";themeBtn.setAttribute("aria-pressed",String(d));meta.content=d?"#150a26":"#f5f3ed";accent=getComputedStyle(root).getPropertyValue("--accent").trim();draw()}
+themeBtn.addEventListener("click",()=>{const d=root.dataset.theme!=="dark";setTheme(d);try{localStorage.setItem("theme",d?"dark":"light")}catch(e){}});
+setTheme(root.dataset.theme==="dark");
+
+function fitRing(){
+  if(!matchMedia("(max-width:650px)").matches)return;
+  $$(".rtext text").forEach(t=>{const tp=t.firstElementChild;t.style.letterSpacing="0px";const L=tp.getComputedTextLength();if(L>0)t.style.letterSpacing=((+t.dataset.len-L)/tp.textContent.length).toFixed(2)+"px"});
+}
+fitRing();if(document.fonts)document.fonts.ready.then(fitRing);addEventListener("resize",fitRing);
+
+/* start-up: House in A, with variations in B, C and D */
+load("House");
+const cp=()=>JSON.parse(JSON.stringify(P));
+banks[1]=cp();["kick","clap"].forEach(k=>banks[1][k].fill(0));banks[1].bass.fill(-1);
+banks[2]=cp();banks[2].hat.fill(1);banks[2].perc=banks[2].perc.map((v,i)=>i%2?1:v);
+banks[3]=cp();banks[3].snare=banks[3].snare.map((_,i)=>i>11?1:0);
+genSel.value="House";tabBtns.bass.click();setBank(0);
+const app=$(".app");
+function setMode(m){
+  app.dataset.mode=m;$("#m-simple").setAttribute("aria-pressed",String(m==="simple"));$("#m-adv").setAttribute("aria-pressed",String(m==="advanced"));
+  if(m==="simple"){mute.clear();solo.clear();syncMS()}
+  try{localStorage.setItem("mode",m)}catch(e){}
+}
+$("#m-simple").onclick=()=>setMode("simple");$("#m-adv").onclick=()=>setMode("advanced");
+let sm="simple";try{sm=localStorage.getItem("mode")}catch(e){}
+setMode(sm==="advanced"?"advanced":"simple");
+const shared=new URLSearchParams(location.search).get("beat");
+if(shared&&dec(shared)){status.textContent="Loaded a shared beat. Press play to hear it.";setTimeout(()=>$("#music").scrollIntoView(),400)}
+})();
+</script>
+</body>
+</html>
